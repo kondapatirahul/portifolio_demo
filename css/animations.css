@@ -1,0 +1,121 @@
+/* ===== ENTRY ANIMATIONS ===== */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 0.8s ease forwards 0.2s;
+}
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== SCROLL REVEAL ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger children inside a revealed parent */
+.reveal:nth-child(2) { transition-delay: 0.1s; }
+.reveal:nth-child(3) { transition-delay: 0.2s; }
+.reveal:nth-child(4) { transition-delay: 0.3s; }
+
+/* ===== NAVBAR SCROLL SHADOW ===== */
+.navbar.scrolled {
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== TYPED TEXT ===== */
+.typed-text { color: var(--accent); }
+
+/* ===== SKILL TAG HOVER ===== */
+.skill-tags span {
+  transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.skill-tags span:hover { transform: translateY(-2px); }
+
+/* ===== PROJECT CARD TILT ===== */
+.project-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  will-change: transform;
+}
+
+/* ===== CONTACT LINK HOVER ===== */
+.contact-link:hover { transform: translateX(4px); }
+
+/* ===== THEME TOGGLE SPIN ===== */
+.toggle-icon {
+  display: inline-block;
+  transition: transform 0.4s ease;
+}
+
+.theme-toggle:hover .toggle-icon { transform: rotate(20deg) scale(1.1); }
+
+/* ===== TIMELINE DOT PULSE ===== */
+.timeline-dot {
+  animation: pulse 2.5s ease infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 4px var(--accent-glow); }
+  50% { box-shadow: 0 0 0 8px transparent; }
+}
+
+/* ===== HERO GRADIENT SHIFT ===== */
+.hero-bg {
+  animation: gradientShift 8s ease infinite alternate;
+}
+
+@keyframes gradientShift {
+  0% { opacity: 0.8; }
+  100% { opacity: 1; }
+}
+
+/* ===== BUTTON RIPPLE ===== */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.15);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.btn-primary:hover::after { transform: scaleX(1); }
+
+/* ===== SECTION TITLE LINE GROW ===== */
+.section-title::after {
+  transition: width 0.5s ease 0.3s;
+}
+
+.section-title.visible::after { width: 50px; }
+.section-title:not(.visible)::after { width: 0; }
+
+/* ===== FORM INPUT FOCUS GLOW ===== */
+.form-group input:focus,
+.form-group textarea:focus {
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+/* ===== REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+  .fade-up { opacity: 1; transform: none; }
+}
